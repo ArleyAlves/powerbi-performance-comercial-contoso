@@ -1,97 +1,102 @@
-# 📊 Performance Comercial, Rentabilidade & Qualidade — Contoso Retail DW
+# Performance Comercial, Rentabilidade e Devoluções | ContosoRetailDW
 
-Utilizando o banco de dados **ContosoRetailDW**, empresa fictícia global do setor varejista, iniciei uma análise completa para compreender a evolução comercial, a rentabilidade operacional e o comportamento das devoluções entre **2007 e 2009**. O objetivo principal do projeto é conduzir uma análise exploratória e diagnóstica das vendas da Contoso, entendendo onde está concentrado o faturamento, como os canais e categorias performam ao longo do tempo e onde está o maior impacto financeiro por devoluções.
+Este projeto utiliza o banco de dados **ContosoRetailDW** (empresa fictícia global do setor varejista) para analisar a evolução comercial, a rentabilidade operacional e o comportamento das devoluções entre **2007 e 2009**. O objetivo principal é ir além da visão superficial de faturamento: entender onde a receita está concentrada, como cada canal e categoria se comporta ao longo do tempo e quais produtos geram impacto negativo na margem devido a devoluções.
 
-Fazendo o download do arquivo `ContosoRetailDW.bak` e restaurando-o no SQL Server, é possível executar cada consulta SQL utilizada nesta etapa de auditoria e obter exatamente os mesmos resultados apresentados no relatório.
+Para reproduzir as consultas da etapa de banco de dados, basta fazer o download do arquivo `ContosoRetailDW.bak`, restaurá-lo no SQL Server e executar os scripts disponíveis neste repositório.
 
----
-
-## 🔗 Acesso Rápido ao Projeto
-- 🌐 **[Clique aqui e acesse o Dashboard Interativo Online (Power BI Service)](https://app.powerbi.com/view?r=eyJrIjoiYjNmZGMyM2UtYmRiZS00N2MwLWEyMmYtMzMwZTIyMDgyNmQ1IiwidCI6IjY1OWNlMmI4LTA3MTQtNDE5OC04YzM4LWRjOWI2MGFhYmI1NyJ9)**
-- 📁 **[Clique aqui e acesse o arquivo `.pbix` no GitHub](SalesContosoRetail.pbix)**
-- 🗄️ **[Clique aqui e acesse os scripts SQL no GitHub](SQL/ContosoRetail_Validacao.sql)**
+## Links do Projeto
+- [Acessar o Dashboard Online (Power BI Service)](https://app.powerbi.com/view?r=eyJrIjoiYjNmZGMyM2UtYmRiZS00N2MwLWEyMmYtMzMwZTIyMDgyNmQ1IiwidCI6IjY1OWNlMmI4LTA3MTQtNDE5OC04YzM4LWRjOWI2MGFhYmI1NyJ9)
+- [Baixar o arquivo .pbix](SalesContosoRetail.pbix)
+- [Ver os scripts SQL](SQL/ContosoRetail_Validacao.sql)
 
 ---
 
-## 🔍 1. Análise Exploratória e Validação de Dados (SQL Server)
+## 1. Exploração e Validação no SQL Server
 
-Iniciei o projeto mapeando cada objeto, tabela fato e dimensão, tipos de dados e relacionamentos do modelo de dados `ContosoRetailDW`. Após identificar a tabela transacional de vendas (`FactSales`) com mais de **3,4 milhões de registros** e suas dimensões (`DimProduct`, `DimDate`, `DimChannel`), desenvolvi scripts em T-SQL para explorar e auditar a consistência dos dados antes de qualquer visualização:
+Antes de iniciar qualquer etapa visual no Power BI, o banco de dados foi mapeado para compreender a granularidade das tabelas, chaves primárias/estrangeiras e regras de negócio. Identificamos a tabela transacional de vendas (`FactSales`), que concentra mais de **3,4 milhões de registros**, e suas principais dimensões (`DimProduct`, `DimDate` e `DimChannel`).
+
+Desenvolvemos consultas em SQL utilizando funções de agregação (`SUM`, `COUNT`), junções (`INNER JOIN`) e agrupamentos (`GROUP BY`) para auditar os totais diretamente na origem e criar um gabarito de validação para o relatório:
 
 - Receita Bruta, Custo Total, Lucro Bruto e Margem Operacional
-- Volume de vendas e devoluções por ano, trimestre e mês
-- Participação e faturamento por canal de venda (*Store*, *Online*, *Reseller* e *Catalog*)
-- Ranking de produtos mais vendidos e produtos com maior índice de devolução
-- Indicadores de eficiência, como Ticket Médio e percentual de impacto financeiro por devolução
+- Volume de vendas e devoluções consolidados por ano, trimestre e mês
+- Participação e faturamento segmentados por canal de venda (Store, Online, Reseller e Catalog)
+- Ranking de produtos com maior faturamento e maior volume devolvido
+- Indicadores de eficiência, como Ticket Médio e percentual de perda por devolução
 
-<p align="center">
-  <img src="Imagens/10-SQLValidacao01.png" width="48%" alt="Validação de Dados no SQL Server - Parte 1" />
-  <img src="Imagens/10-SQLValidacao02.png" width="48%" alt="Validação de Dados no SQL Server - Parte 2" />
-</p>
-
----
-
-## 📈 2. Evolução Comercial e Rentabilidade entre Períodos
-
-Ao aprofundar a análise temporal comparando períodos (`YoY` — *Year over Year* e `MoM` — *Month over Month*), consolidamos o desempenho comercial da companhia e identificamos os principais vetores de crescimento:
-
-- **Resultado Consolidado:** A operação acumulou **12,41 Bi** em Receita Bruta e **7,05 Bi** em Lucro Bruto, mantendo uma margem operacional média de **56,8%** no período analisado.
-- **Força dos Canais Físicos:** O canal **Store** concentra a maior fatia do faturamento com **6,9 Bi** (mais de 55% da receita total), seguido por **Online** (**2,7 Bi**), **Reseller** (**1,7 Bi**) e **Catalog** (**1,1 Bi**).
-- **Sazonalidade e Trimestres:** O faturamento acelera consistentemente a partir de abril e atinge seu ápice no último trimestre (**Q4** com **3,4 Bi**), superando o ano anterior em todos os trimestres.
-- **Liderança por Categoria:** **Home Appliances** (**3,92 Bi**), **Computers** (**3,21 Bi**) e **Cameras and camcorders** (**2,56 Bi**) representam o núcleo principal de receita da empresa.
+| Validação de Dados no SQL Server - Parte 1 | Validação de Dados no SQL Server - Parte 2 |
+| :---: | :---: |
+| ![Validação SQL 01](Imagens/10-SQLValidacao01.png) | ![Validação SQL 02](Imagens/10-SQLValidacao02.png) |
 
 ---
 
-## ⚠️ 3. Diagnóstico de Qualidade e Impacto das Devoluções
+## 2. Análise de Performance Comercial e Rentabilidade
 
-Para avaliar a eficiência real da operação além do faturamento bruto, cruzamos os registros de retorno (`ReturnAmount` e `ReturnQuantity`) para mapear perdas e ofensores de margem:
+Ao cruzar os indicadores financeiros e aplicar comparativos temporais (`YoY` - *Year over Year* e `MoM` - *Month over Month*), os dados revelaram o comportamento da operação ao longo dos três anos:
 
-- **Impacto Financeiro:** As devoluções totalizaram **156,84 Mi** (**494 mil unidades devolvidas**), representando **1,3%** sobre a receita bruta total.
-- **Concentração e Sazonalidade:** Assim como nas vendas, o canal **Store** lidera o volume absoluto de devoluções (**91 Mi**), com pico sazonal registrado no mês de outubro (**14,8 Mi**).
-- **Ofensores Críticos:** A categoria **Home Appliances** apresentou a maior taxa proporcional de devolução (**1,5%**), enquanto a linha de projetores (como *Proseware Projector 1080p DLP86*) aparece simultaneamente entre os campeões de venda e no topo do ranking de devoluções — um alerta claro de qualidade ou expectativa de produto.
-
----
-
-## 💡 Conclusão Técnica: SQL vs. Power BI
-
-Com o SQL, conseguimos extrair, tratar, manipular e auditar milhões de linhas diretamente na fonte de dados de forma simples e rápida. Porém, o SQL não é uma ferramenta visual dinâmica: a cada nova pergunta de negócio — como filtrar um canal específico, isolar um trimestre ou investigar um único produto — é necessário reescrever consultas e interpretar resultados estáticos em formato de tabela.
-
-A conclusão prática deste projeto é que o **SQL é indispensável como etapa de fundação e auditoria** para validar os números na origem antes de escolher uma ferramenta de visualização. Uma vez garantida a integridade dos dados no banco, o **Power BI** assume o protagonismo ao permitir análises visuais interativas, dinâmicas e autônomas para a tomada de decisão.
+- **Resultado Consolidado:** A empresa acumulou **12,41 Bi** em Receita Bruta e **7,05 Bi** em Lucro Bruto, mantendo uma margem média de **56,8%** no período.
+- **Dependência de Canais Físicos:** O canal **Store** responde por mais da metade do faturamento total (**6,9 Bi**), seguido pelo canal **Online** (**2,7 Bi**), **Reseller** (**1,7 Bi**) e **Catalog** (**1,1 Bi**).
+- **Sazonalidade:** As vendas apresentam aceleração consistente a partir de abril e atingem o pico no último trimestre (**Q4**, com **3,4 Bi**), superando o resultado do ano anterior em todos os trimestres analisados.
+- **Concentração por Categoria:** **Home Appliances** (**3,92 Bi**), **Computers** (**3,21 Bi**) e **Cameras and camcorders** (**2,56 Bi**) lideram o faturamento da companhia.
 
 ---
 
-## 📊 4. Dashboard Power BI & Arquitetura do Projeto
+## 3. Diagnóstico de Devoluções e Qualidade
 
-Seguindo essa ideia, estruturei um relatório executivo end-to-end no Power BI modelado em **Star Schema** (`fat_Vendas` conectada às dimensões `dim_Produto`, `dim_Calendario` e `dim_Canal`), com medidas organizadas em grupos temáticos (`#Medidas` e `#Medidas_Inteligencia Temporal`) para garantir alta performance mesmo sobre milhões de registros.
+Olhar apenas para a receita bruta pode mascarar problemas operacionais. Por isso, cruzamos os registros de retorno (`ReturnAmount` e `ReturnQuantity`) para medir o impacto real das devoluções sobre o resultado:
+
+- **Volume e Perda Financeira:** As devoluções somaram **156,84 Mi** (cerca de **494 mil unidades devolvidas**), o que representa **1,3%** de perda sobre a receita bruta total.
+- **Comportamento por Canal e Período:** Acompanhando o volume de vendas, o canal **Store** concentra a maior parcela de devoluções (**91 Mi**), com pico sazonal registrado em outubro (**14,8 Mi**).
+- **Ofensores de Margem:** A categoria **Home Appliances** registrou a maior taxa proporcional de devolução (**1,5%**). Já a linha de projetores (*Proseware Projector 1080p DLP86*) aparece simultaneamente entre os campeões de faturamento e no topo do ranking de devoluções - um indicativo claro de falha de qualidade ou desalinhamento de expectativa com o cliente.
+
+---
+
+## 4. Integração entre SQL e Power BI
+
+O SQL é fundamental na etapa de engenharia e auditoria nos permitindo consultar milhões de linhas diretamente no servidor e garantir que nenhuma regra de negócio ou relacionamento distorça os números antes da modelagem. No entanto, para o usuário de negócio que precisa cruzar diferentes dimensões no dia a dia, reescrever consultas a cada nova pergunta torna a análise lenta.
+
+A integração com o Power BI resolve essa limitação ao transformar os dados validados em um ambiente visual interativo, permitindo filtrar períodos, canais e produtos em segundos.
+
+---
+
+## 5. Arquitetura e Recursos do Dashboard no Power BI
+
+No Power BI, os dados foram tratados via **Power Query (M)** - removendo colunas desnecessárias de alta cardinalidade (como `SalesKey`) para otimizar a compressão do motor VertiPaq - e modelados em **Star Schema**. A tabela fato (`fat_Vendas`) ficou conectada às dimensões `dim_Produto`, `dim_Calendario` e `dim_Canal` por relacionamentos de um-para-muitos (`1:*`), garantindo filtros rápidos e sem ambiguidade.
+
+As medidas em **DAX** foram organizadas em tabelas dedicadas (`#Medidas` e `#Medidas_Inteligencia Temporal`), utilizando funções como `CALCULATE`, `SAMEPERIODLASTYEAR` e `DATEADD` para construir os comparativos temporais.
 
 ![Modelagem Star Schema e Grupos de Medidas](Imagens/12-StarSchema_Medidas.png)
 
-### 🖥️ Páginas e Recursos Implementados
+O relatório foi dividido em duas páginas principais e recursos complementares de navegação:
 
-#### 1. Performance Comercial & Rentabilidade (Paleta Ciano)
-Visão executiva de faturamento, custos, lucro e comparativos `YoY` mensais e trimestrais, acompanhada de distribuição por canal, Treemap de categorias, ranking **Top 10 Produtos Vendidos** e seletor rápido de anos no cabeçalho.
+### Performance Comercial & Rentabilidade
+Apresenta os indicadores gerais de faturamento, custos, lucro e comparativos `YoY` mensais e trimestrais, além da quebra por canal, Treemap de categorias e ranking **Top 10 Produtos Vendidos**.
 
 ![Painel Principal - Performance Comercial & Rentabilidade](Imagens/01-PainelVendas.png)
 
-#### 2. Qualidade & Análise de Devoluções (Paleta Âmbar/Coral)
-Painel dedicado ao monitoramento de perdas financeiras, taxas de retorno (`% Devoluções` e `Unidades Devolvidas %`), evolução sazonal e ranking dos 10 produtos com maior volume devolvido.
+### Qualidade & Análise de Devoluções
+Dedicada ao monitoramento de perdas financeiras, taxas de retorno (`% Devoluções` e `Unidades Devolvidas %`) e ranking dos produtos mais devolvidos. A paleta visual em tons de âmbar e coral foi escolhida para diferenciar imediatamente a análise de risco da página comercial.
 
 ![Painel de Qualidade & Análise de Devoluções](Imagens/06-PainelDevolucao.png)
 
-#### 3. Tooltips Customizadas & Drill-Through de Auditoria
-- **Tooltips Contextuais:** Caixas flutuantes com títulos dinâmicos (`COALESCE` + `SELECTEDVALUE`), revelando métricas complementares (`% Margem` com medidor visual, `Ticket Médio`, `Receita Líquida` e variações `YoY`) ao passar o mouse sobre os gráficos.
-- **Drill-Through:** Detalhamento granular por produto, categoria ou canal com um clique, exibindo o histórico mensal e a quebra por canal do item selecionado sem comprometer a performance.
-- **Menu Retrátil de Filtros:** Gaveta lateral construída com *Bookmarks* e Painel de Seleção para aplicar filtros hierárquicos (`Ano/Mês`, `Canal`, `Marca`, `Categoria/Subcategoria` e `Produto`) e resetar a visão com um clique.
+### Navegação e Interatividade
+- **Tooltips Customizadas:** Páginas ocultas configuradas como dicas de ferramenta exibem indicadores complementares (`% Margem`, `Ticket Médio`, `Receita Líquida` e variações `YoY`) ao passar o mouse sobre os gráficos, mantendo o layout principal limpo.
+- **Drill-Through de Auditoria:** Permite clicar com o botão direito em qualquer produto, categoria ou canal para abrir uma visão detalhada com o histórico mensal e a distribuição por canal daquele item específico.
+- **Menu Retrátil de Filtros:** Construído com **Bookmarks** (Indicadores) e Painel de Seleção, permite abrir uma gaveta lateral com filtros hierárquicos (`Ano/Mês`, `Canal`, `Marca`, `Categoria` e `Produto`) e redefinir todas as seleções com um clique.
+- **Controle de Interações:** As interações entre o Treemap de categorias e os gráficos de colunas/barras foram ajustadas de *Realçar* para *Filtrar*, garantindo que as escalas dos rótulos de dados se adaptem automaticamente de Bilhões para Milhões ao filtrar categorias menores.
 
 | Tooltip Contextual | Detalhamento (Drill-Through) |
 | :---: | :---: |
 | ![Tooltip Vendas](Imagens/02-PainelVendasTooltip.png) | ![Drill-Through](Imagens/05-PainelVendasDrillThrough.png) |
 
+---
 
-## 🛠️ Ferramentas e Linguagens Utilizadas
+## Ferramentas e Tecnologias Utilizadas
+- **SQL Server (SQL):** Exploração, agregações e auditoria dos dados na base `ContosoRetailDW`
+- **Power BI Desktop & Power Query (M):** ETL, otimização de modelo tabular e modelagem Star Schema
+- **DAX:** Criação de medidas de rentabilidade, inteligência temporal (`YoY`, `MoM`, `LY`, `LM`) e títulos dinâmicos
+- **Power BI Service:** Publicação na nuvem e compartilhamento via link público
+- **Canva:** Prototipação dos layouts de fundo em Dark Mode e ícones
 
-- **SQL Server (T-SQL):** Exploração, tratamento e validação de regras de negócio na base `ContosoRetailDW`
-- **Power BI Desktop:** Modelagem dimensional (*Star Schema*), ETL com Power Query (M) e visualização de dados
-- **DAX (Data Analysis Expressions):** Criação de medidas de rentabilidade, inteligência temporal (`YoY`, `MoM`, `LY`, `LM`) e títulos dinâmicos
 ---
 <div style="display: inline_block">
   <img align="center" alt="SQL" height="40" width="40" src="https://github.com/ArleyAlves/Portfolio/blob/main/linguagens/sql.png?raw=true">
