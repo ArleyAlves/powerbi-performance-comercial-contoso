@@ -23,6 +23,8 @@ Iniciei o projeto mapeando cada objeto, tabela fato e dimensão, tipos de dados 
 - Ranking de produtos mais vendidos e produtos com maior índice de devolução
 - Indicadores de eficiência, como Ticket Médio e percentual de impacto financeiro por devolução
 
+![SQL - Análise exploratória dos dados](Imagens/10-SQLValidacao.png)
+
 ---
 
 ## 📈 2. Evolução Comercial e Rentabilidade entre Períodos
