@@ -23,7 +23,10 @@ Iniciei o projeto mapeando cada objeto, tabela fato e dimensão, tipos de dados 
 - Ranking de produtos mais vendidos e produtos com maior índice de devolução
 - Indicadores de eficiência, como Ticket Médio e percentual de impacto financeiro por devolução
 
-![SQL - Análise exploratória dos dados](Imagens/10-SQLValidacao.png)
+<p align="center">
+  <img src="Imagens/10-SQLValidacao01.png" width="48%" alt="Validação de Dados no SQL Server - Parte 1" />
+  <img src="Imagens/10-SQLValidacao02.png" width="48%" alt="Validação de Dados no SQL Server - Parte 2" />
+</p>
 
 ---
 
