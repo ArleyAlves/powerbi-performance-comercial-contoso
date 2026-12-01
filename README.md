@@ -23,9 +23,10 @@ Desenvolvemos consultas em SQL utilizando funções de agregação (`SUM`, `COUN
 - Ranking de produtos com maior faturamento e maior volume devolvido
 - Indicadores de eficiência, como Ticket Médio e percentual de perda por devolução
 
-| Validação de Dados no SQL Server - Parte 1 | Validação de Dados no SQL Server - Parte 2 |
-| :---: | :---: |
-| ![Validação SQL 01](Imagens/10-SQLValidacao01.png) | ![Validação SQL 02](Imagens/10-SQLValidacao02.png) |
+<p align="center">
+  <img src="Imagens/10-SQLValidacao01.png" width="48%" alt="Validação de Dados no SQL Server - Parte 1" />
+  <img src="Imagens/10-SQLValidacao02.png" width="48%" alt="Validação de Dados no SQL Server - Parte 2" />
+</p>
 
 ---
 
